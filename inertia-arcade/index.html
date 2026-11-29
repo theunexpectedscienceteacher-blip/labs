@@ -57,6 +57,8 @@ th{background:var(--ink);color:#fff}
 @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
 .shake{animation:shake .45s}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
+.lv-bar{max-width:968px!important;margin:16px auto 0!important;box-sizing:border-box!important;border-radius:14px}
+label{display:block;margin-top:10px;font-weight:700}
 @media print{header a,.noprint,button{display:none!important}body{background:#fff}.card{box-shadow:none}}
 </style>
 </head>
@@ -65,9 +67,10 @@ th{background:var(--ink);color:#fff}
   <a href="../">&larr; All Labs</a>
   <h1>🎮 Inertia Arcade</h1>
   <p>Predict it. Watch it. Explain it. Six machines, one law: Newton's 1st Law.</p>
+  <p class="noprint" style="font-size:.9rem;margin:6px 0 0">Teachers: student sheets in 3 levels, answer keys, slides and a hands-on version are in <a id="tptLink" href="https://www.teacherspayteachers.com/store/theunexpectedscienceteacher">my TPT store &rarr;</a></p>
 </header>
 <main>
-  <section id="intro" class="card">
+  <section id="intro" class="card panel">
     <span class="tag">7.7D Newton's 1st Law</span><span class="tag">Balanced &amp; unbalanced forces</span><span class="tag">Inertia</span>
     <h2>How to play</h2>
     <ol class="big">
@@ -76,16 +79,17 @@ th{background:var(--ink);color:#fff}
       <li><b>Explain:</b> Choose the best science explanation. ⭐</li>
     </ol>
     <p>Each machine is worth 2 stars, for 12 total. A wrong prediction is fine. Scientists learn from surprises! After you watch, try the other buttons to compare.</p>
-    <div class="row" style="margin:12px 0">
+    <div class="row" style="margin:12px 0;align-items:flex-end">
       <label>Your name <input id="sName" placeholder="First and last name"></label>
       <label>Period <input id="sPeriod" style="width:80px"></label>
+      <label>Class code <input id="sClass" style="width:140px" placeholder="e.g. P3"></label>
     </div>
     <div class="fb" style="margin-bottom:14px"><b>Newton's 1st Law:</b> An object at rest stays at rest, and an object in motion stays in motion at the same speed and direction, <b>unless an unbalanced force acts on it</b>. <b>Inertia</b> is an object's tendency to resist changes in its motion. More mass means more inertia.</div>
     <button class="primary big" id="startBtn">🪙 Insert coin ▶</button>
     <p class="small" id="bestLine"></p>
   </section>
 
-  <section id="game" class="card hidden">
+  <section id="game" class="card panel hidden">
     <div class="spread">
       <strong id="machLabel"></strong>
       <div class="row"><div class="stat"><span>Machine</span><strong id="machNum"></strong></div><div class="stat"><span>Stars</span><strong id="starNum">0</strong></div></div>
@@ -110,19 +114,45 @@ th{background:var(--ink);color:#fff}
     <div class="row" style="margin-top:12px"><button class="primary hidden" id="nextBtn">Next machine →</button></div>
   </section>
 
-  <section id="end" class="card hidden">
+  <section id="end" class="card panel hidden">
     <h2 id="endTitle"></h2>
     <p class="big" id="endMsg"></p>
     <table id="endTable"></table>
     <h3>✍️ Explain it in your own words</h3>
-    <label>Explain Newton's 1st Law using one arcade machine as your example. Use the words <b>inertia</b> and <b>unbalanced force</b>.</label>
+    <label for="reflect">Explain Newton's 1st Law using one arcade machine as your example. Use the words <b>inertia</b> and <b>unbalanced force</b>.</label>
     <textarea id="reflect"></textarea>
+    <label for="reflect2"><b>✍️ Think about it:</b> Describe a time in your own life when you felt inertia (in a car, on a bike, on a ride...). What unbalanced force finally changed your motion?</label>
+    <textarea id="reflect2"></textarea>
     <h3>Submit</h3>
-    <ol class="small"><li>Click <b>Make my results</b>.</li><li>Click <b>Copy</b>, then paste it into your Schoology assignment.</li></ol>
+    <ol class="small"><li>Click <b>Make my results</b>.</li><li>Click <b>Copy</b>, then paste it into your class (Schoology, Google Classroom or Canvas).</li></ol>
     <div class="row noprint"><button class="primary" id="compileBtn">📄 Make my results</button><button id="copyBtn">📋 Copy my results</button><button id="againBtn">🔁 Play again</button></div>
     <textarea id="results" class="results" readonly placeholder="Your results will appear here."></textarea>
   </section>
 </main>
+<script>
+window.LAB_LEVELS = {
+  key: "inertia-arcade",
+  stems: {
+    reflect: "Newton's 1st Law says ___. In the ___ machine, the ___ kept ___ because of inertia. The motion only changed when the unbalanced force of ___ acted on it.",
+    reflect2: "One time I felt inertia was when ___. My body kept ___ because of inertia. The unbalanced force that changed my motion was ___."
+  },
+  words: [
+    ["inertia", "an object's tendency to resist changes in its motion"],
+    ["Newton's 1st Law", "an object at rest stays at rest, and an object in motion keeps moving at the same speed and direction, unless an unbalanced force acts on it"],
+    ["force", "a push or a pull, measured in newtons (N)"],
+    ["balanced forces", "forces that cancel out (net force = 0 N), so motion does not change"],
+    ["unbalanced forces", "forces that do not cancel out, so motion changes"],
+    ["net force", "the total of all forces on an object"],
+    ["friction", "a force that acts against motion when surfaces rub"],
+    ["mass", "the amount of matter in an object; more mass means more inertia"]
+  ],
+  challenge: [
+    { after: "reflect", id: "adv1", label: "Challenge: Astronauts on the space station still have inertia even though they float. Explain how you know, using the Space Puck machine." },
+    { after: "reflect2", id: "adv2", label: "Challenge: A loaded truck and an empty car both brake with the same force. Which needs more distance to stop? Use mass and inertia to explain, and connect to the Cart Crash Course." }
+  ]
+};
+</script>
+<script src="../shared/levels.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -156,7 +186,7 @@ function copyResults(taId, btn) {
   const ta = $(taId); ta.focus(); ta.select();
   let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
   if (navigator.clipboard) navigator.clipboard.writeText(ta.value).catch(() => {});
-  const old = btn.textContent; btn.textContent = "✓ Copied! Now paste it in Schoology"; setTimeout(() => btn.textContent = old, 2500);
+  const old = btn.textContent; btn.textContent = "✓ Copied! Now paste it into your class"; setTimeout(() => btn.textContent = old, 2500);
 }
 function bump(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 
@@ -425,7 +455,10 @@ function v0dur(d) { return d / 1000; }
 /* ---------- game flow ---------- */
 let G, anim = null;
 $("sName").value = st.name || ""; $("sPeriod").value = st.period || "";
-["sName", "sPeriod"].forEach(id => $(id).addEventListener("input", () => { st.name = $("sName").value; st.period = $("sPeriod").value; saveStore(KEY, st); }));
+$("sClass").value = st.cls || "";
+["sName", "sPeriod", "sClass"].forEach(id => $(id).addEventListener("input", () => { st.name = $("sName").value; st.period = $("sPeriod").value; st.cls = $("sClass").value; saveStore(KEY, st); }));
+st.txt = st.txt || {};
+["reflect", "reflect2", "adv1", "adv2"].forEach(id => { const el = $(id); if (!el) return; if (st.txt[id]) el.value = st.txt[id]; el.addEventListener("input", () => { st.txt[id] = el.value; saveStore(KEY, st); }); });
 if (st.best != null) $("bestLine").textContent = `Your best: ${st.best} / 12 stars`;
 
 function start() {
@@ -516,14 +549,19 @@ function finish() {
 }
 $("compileBtn").onclick = () => {
   $("results").value = [
-    "INERTIA ARCADE RESULTS",
-    `Name: ${$("sName").value}   Period: ${$("sPeriod").value}   Date: ${new Date().toLocaleDateString()}`,
+    "INERTIA ARCADE RESULTS (7.7D Newton's 1st Law)",
+    `Name: ${$("sName").value || "(no name)"}   Period: ${$("sPeriod").value || "-"}   Class code: ${$("sClass").value || "-"}`,
+    `Level: ${window.USTLevel ? USTLevel.label() : "Standard"}   Date: ${new Date().toLocaleDateString()}`,
     `Stars: ${G.stars}/12   Badge: ${badge(G.stars).replace(/^\S+ /, "")}`,
     "",
     ...G.log.map((l, i) => `${i + 1}. ${l.name}: prediction ${l.predOk ? "✓" : "✗"} ("${l.pred}"), explanation ${l.explOk ? "✓" : "✗"}`),
     "",
     "NEWTON'S 1ST LAW IN MY OWN WORDS:",
-    $("reflect").value || "(not answered)"
+    $("reflect").value.trim() || "(not answered)",
+    "",
+    "THINK ABOUT IT (inertia in my life):",
+    $("reflect2").value.trim() || "(not answered)",
+    ...(window.USTLevel && USTLevel.get() === "challenge" ? ["", ...USTLevel.challengeIds().map(([id, q]) => `${q}\n${($(id) && $(id).value.trim()) || "(not answered)"}`)] : [])
   ].join("\n");
 };
 $("copyBtn").onclick = e => { if (!$("results").value) $("compileBtn").click(); copyResults("results", e.target); };
