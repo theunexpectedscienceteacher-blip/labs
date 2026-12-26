@@ -91,14 +91,14 @@ th{background:var(--ink);color:#fff}
 <header>
   <a href="../">&larr; All Labs</a>
   <h1>📝 Practice Test</h1>
-  <p>Test-style practice for the unit test: Force &amp; Motion, plus a little 1st six weeks review.</p>
+  <p>Test-style practice for the unit test: Force &amp; Motion, plus a little matter and solutions review.</p>
 </header>
 <main>
   <section id="intro" class="card">
     <span class="tag">7.7A–D Force &amp; Motion</span><span class="tag">6.7B Net force</span><span class="tag">7.6A–E Spiral review</span>
     <h2>Before you begin</h2>
     <ul class="big">
-      <li><b>24 questions</b>: 20 on speed, velocity, distance-time graphs, net force and Newton's 1st Law, plus 4 review questions from the 1st six weeks (matter and solutions). They work like the real test: choose one, select two, type a number, drop-down sentences, and tables.</li>
+      <li><b>24 questions</b>: 20 on speed, velocity, distance-time graphs, net force and Newton's 1st Law, plus 4 review questions on matter and solutions. They work like the real test: choose one, select two, type a number, drop-down sentences, and tables.</li>
       <li><b>No hints and no right/wrong until you submit.</b> Take your time and read every word.</li>
       <li>Use 🚩 <b>Flag</b> to mark questions you want to come back to. The 📐 <b>Reference</b> button shows the speed formula.</li>
       <li>Your answers save on this device as you go. Each new test has different questions.</li>
@@ -142,7 +142,7 @@ th{background:var(--ink);color:#fff}
     <h3>Question-by-question review</h3>
     <div id="reviewAll"></div>
     <h3>Submit</h3>
-    <ol class="small"><li>Click <b>Make my results</b>.</li><li>Click <b>Copy</b>, then paste it into Schoology.</li></ol>
+    <ol class="small"><li>Click <b>Make my results</b>.</li><li>Click <b>Copy</b>, then paste it into your class assignment.</li></ol>
     <div class="row noprint"><button class="primary" id="compileBtn">📄 Make my results</button><button id="copyBtn">📋 Copy my results</button><button id="newBtn">🔁 Take a new practice test</button></div>
     <textarea id="resultsTxt" class="results" readonly placeholder="Your results will appear here." style="margin-top:8px"></textarea>
   </section>
@@ -180,7 +180,7 @@ function copyResults(taId, btn) {
   const ta = $(taId); ta.focus(); ta.select();
   let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
   if (navigator.clipboard) navigator.clipboard.writeText(ta.value).catch(() => {});
-  const old = btn.textContent; btn.textContent = "✓ Copied! Now paste it in Schoology"; setTimeout(() => btn.textContent = old, 2500);
+  const old = btn.textContent; btn.textContent = "✓ Copied! Now paste it in your class assignment"; setTimeout(() => btn.textContent = old, 2500);
 }
 function bump(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 
@@ -436,9 +436,9 @@ const SPIRAL = ["7.6A", "7.6B", "7.6C", "7.6D", "7.6E"], SPIRAL_N = 4;
 const TEKS_ORDER = ["7.7A", "7.7B", "7.7C", "6.7B", "7.7D", "7.6A", "7.6B", "7.6C", "7.6D", "7.6E"];
 const SKILL = {
   "6.7B": ["Calculating net force; balanced vs. unbalanced", [["Force Detective", "force-detective/"], ["Boss Battle", "boss-battle/"]]],
-  "7.6A": ["Elements vs. compounds (1st six weeks)", [["Matter Mission", "matter-mission/"]]],
-  "7.6B": ["Counting atoms in a formula (1st six weeks)", [["Matter Mission", "matter-mission/"]]],
-  "7.6C": ["Physical vs. chemical changes (1st six weeks)", [["Matter Mission", "matter-mission/"]]],
+  "7.6A": ["Elements vs. compounds", [["Matter Mission", "matter-mission/"]]],
+  "7.6B": ["Counting atoms in a formula", [["Matter Mission", "matter-mission/"]]],
+  "7.6C": ["Physical vs. chemical changes", [["Matter Mission", "matter-mission/"]]],
   "7.6D": ["Solutions: solute, solvent, concentration, dilution", [["Dissolution Lab", "dissolution/"], ["Vocab Vault", "vocab-review/"]]],
   "7.6E": ["Rate of dissolution: temperature, surface area, agitation", [["Dissolution Lab", "dissolution/"]]],
   "7.7A": ["Calculating average speed", [["Boss Battle", "boss-battle/"], ["Graph Lab", "graph-lab/"]]],
