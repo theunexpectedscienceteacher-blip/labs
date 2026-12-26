@@ -121,7 +121,7 @@ th{background:var(--ink);color:#fff}
     <label>In your own words: how do you know if the forces on an object are balanced or unbalanced? Use one case as evidence.</label>
     <textarea id="reflect" placeholder="The forces are balanced when… In case … the net force was …"></textarea>
     <h3>Submit</h3>
-    <ol class="small"><li>Click <b>Make my results</b>.</li><li>Click <b>Copy</b>, then paste it into your Schoology assignment.</li></ol>
+    <ol class="small"><li>Click <b>Make my results</b>.</li><li>Click <b>Copy</b>, then paste it into your class assignment.</li></ol>
     <div class="row noprint"><button class="primary" id="compileBtn">📄 Make my results</button><button id="copyBtn">📋 Copy my results</button><button id="againBtn">🔁 Play again (new cases)</button></div>
     <textarea id="results" class="results" readonly placeholder="Your results will appear here."></textarea>
   </section>
@@ -159,7 +159,7 @@ function copyResults(taId, btn) {
   const ta = $(taId); ta.focus(); ta.select();
   let ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
   if (navigator.clipboard) navigator.clipboard.writeText(ta.value).catch(() => {});
-  const old = btn.textContent; btn.textContent = "✓ Copied! Now paste it in Schoology"; setTimeout(() => btn.textContent = old, 2500);
+  const old = btn.textContent; btn.textContent = "✓ Copied! Now paste it in your class assignment"; setTimeout(() => btn.textContent = old, 2500);
 }
 function bump(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
 
