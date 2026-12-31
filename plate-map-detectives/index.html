@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plate Map Detectives</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a22);--ink:light-dark(#1c2430,#eef2f5);--soft:light-dark(#5b6672,#a9b5c0);--sea:#0d5c8a;--cr:#d9a25f;--mag:#e4572e;--card:light-dark(#f3f6f8,#18262f);--line:light-dark(#d5dde3,#2c3d48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 system-ui,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,'Trebuchet MS',system-ui,sans-serif;line-height:1.08;margin:0}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+button,select{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:12px;border:2px solid var(--line);padding:8px 16px;font-weight:800;cursor:pointer;background:var(--card);color:var(--ink)}
+button[aria-pressed=true]{background:var(--mag);color:#fff;border-color:var(--mag)}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sea);color:#fff;padding:24px 0 26px}
+.top .pv{display:inline-block;background:#ffffff22;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:700}
+.top h1{font-size:clamp(34px,6vw,52px);margin:10px 0 6px}
+.top p{margin:0;max-width:64ch;color:#dcecf6}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.steps a{color:#fff;text-decoration:none;background:#ffffff1f;border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px}
+.steps a.off{opacity:.55}
+.mapbox{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
+@media(max-height:820px),(max-width:700px){.mapbox{position:static}}
+.mapbox .wrap{max-width:860px}
+#map{display:block;width:100%;height:auto;border-radius:16px;background:#2f8fc4;touch-action:manipulation}
+.layers{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.layers button{min-height:38px;padding:4px 12px;font-size:14.5px}
+.layers .k{font-size:13px;color:var(--soft);margin-left:6px}
+.note{font-size:13px;color:var(--soft);margin-top:4px}
+</style>
+<header class="top"><div class="wrap">
+  <a class="pv" href="../" style="color:#fff;text-decoration:none">&larr; Lab Library</a>
+  <h1>Plate Map Detectives</h1>
+  <p>You built boundaries with graham crackers. Now find them on the real Earth. Solve each case, read the plate arrows, and look for the pattern scientists found.</p>
+  <nav class="steps" aria-label="Lab steps"><a href="#cases">1. Find your crackers</a><a href="#arrows">2. Read the arrows</a><a href="#pattern">3. Spot the pattern</a><a class="off" aria-disabled="true">4. Hot spot mystery (coming soon)</a><a class="off" aria-disabled="true">5. Predict the future (coming soon)</a></nav>
+</div></header>
+
+<div class="mapbox"><div class="wrap">
+  <svg id="map" viewBox="0 0 1000 500" role="img" aria-label="Simplified world map with tectonic plates"></svg>
+  <div class="layers" role="group" aria-label="Map layers">
+    <button data-ly="bnd" aria-pressed="true">Plate boundaries</button><button data-ly="names" aria-pressed="false">Plate names</button><button data-ly="arr" aria-pressed="false">Motion arrows</button><button data-ly="eq" aria-pressed="false">Earthquakes</button><button data-ly="vo" aria-pressed="false">Volcanoes</button>
+    <span class="k"><b style="color:#e4572e">━</b> pulling apart · <b style="color:#1c2430">━</b> one plate sinks · <b style="color:#7a4fc9">━</b> crashing · <b style="color:#ffd23f">━</b> sliding past</span>
+  </div>
+  <div class="note">Simplified map for learning. Boundaries and places are approximate.</div>
+</div></div>
+
+<style>
+section{padding:28px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(26px,4vw,34px);margin-bottom:6px}
+.lead{color:var(--soft);margin:0 0 16px;max-width:72ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.case{background:var(--card);border-radius:16px;padding:14px 16px;border:3px solid transparent;text-align:left;font-weight:400;min-height:0;display:block;width:100%}
+.case h3{font-size:19px;margin-bottom:4px}
+.case[aria-pressed=true]{border-color:var(--mag);background:var(--card);color:var(--ink)}
+.case.solved{border-color:#14895a}
+.case .st{font-weight:800;font-size:14px;margin-top:6px;display:block}
+.fb{background:var(--card);border-radius:14px;padding:12px 16px;margin-top:12px;font-weight:700;min-height:48px}
+.ok{color:#14895a}.no{color:var(--mag)}
+.score{font-family:Fredoka,sans-serif;font-size:20px;margin-left:8px;color:#b8341a}
+</style>
+<main>
+<section id="cases"><div class="wrap">
+  <h2>1. Find your crackers <span class="score" id="sc1"></span></h2>
+  <p class="lead">Each case file describes a place you modeled in Continental Crumble. Pick a case, then click the numbered pin on the map where it happens.</p>
+  <div class="cards" id="caseList"></div>
+  <div class="fb" id="fb1" aria-live="polite">Pick a case file to start.</div>
+</div></section>
+
+<style>
+.bq{display:grid;gap:10px}
+.bq div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:14px;padding:10px 14px}
+@media(max-width:640px){.bq div{grid-template-columns:1fr}}
+.bq .opts{display:flex;flex-wrap:wrap;gap:6px}
+.bq .opts button{min-height:40px;padding:4px 12px;font-size:15px}
+.bq small{display:block;color:var(--soft);font-size:14px}
+</style>
+<section id="arrows"><div class="wrap">
+  <h2>2. Read the arrows <span class="score" id="sc2"></span></h2>
+  <p class="lead">Turn on <b>Motion arrows</b> and <b>Plate names</b>. At each lettered spot, the two white arrows show which way each plate moves compared with the other one. Are they moving apart, together, or sliding past each other?</p>
+  <div class="bq" id="bq"></div>
+</div></section>
+
+<style>
+.pat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.pcard{background:var(--card);border-radius:16px;padding:16px}
+.pcard h3{font-size:20px;margin-bottom:8px}
+.pcard .opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.pcard .opts button{text-align:left;font-weight:700}
+.ring{background:var(--sea);color:#fff;border-radius:16px;padding:16px;margin-top:12px}
+.ring h3{font-size:21px;margin-bottom:6px}
+</style>
+<section id="pattern"><div class="wrap">
+  <h2>3. Spot the pattern <span class="score" id="sc3"></span></h2>
+  <p class="lead">Turn on <b>Earthquakes</b> and <b>Volcanoes</b>. Each dot is a famous earthquake or volcano. What do you notice?</p>
+  <div class="pat" id="pat"></div>
+  <div class="ring" id="ring" hidden><h3>You found the Ring of Fire</h3>Most of the world’s earthquakes and volcanoes sit in a ring around the Pacific Ocean, where ocean plates sink under other plates. Scientists used patterns like this as evidence that Earth’s surface is broken into moving plates.<div class="layers"><button id="ringBtn" style="background:#fff;color:#0d5c8a">Show the Ring of Fire</button></div></div>
+</div></section>
+</main>
+
+<style>footer{padding:22px 0 40px;color:var(--soft);font-size:14.5px}</style>
+<footer><div class="wrap">Coming soon: Step 4 (hot spot mystery: Hawaii and Yellowstone) and Step 5 (predict the future with real plate speeds). No logins and no student data collected.<br>© 2026 The Unexpected Science Teacher</div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg',X=lo=>(lo+180)/360*1000,Y=la=>(90-la)/180*500;
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+const path=pts=>pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+const svg=document.getElementById('map');
+const LAND=[
+[[-168,66],[-162,70],[-140,70],[-125,72],[-95,72],[-80,73],[-62,66],[-55,52],[-66,45],[-70,41],[-76,35],[-81,31],[-80,25],[-84,30],[-90,29],[-97,27],[-97,21],[-92,18],[-87,21],[-88,16],[-83,10],[-78,8],[-80,7],[-86,12],[-92,15],[-105,20],[-110,24],[-112,30],[-117,32],[-121,36],[-124,40],[-124,48],[-130,54],[-140,59],[-150,60],[-158,57],[-165,61]],
+[[-55,60],[-45,60],[-20,70],[-18,77],[-30,83],[-60,82],[-70,77],[-58,70]],
+[[-78,8],[-72,12],[-62,11],[-52,5],[-50,0],[-35,-5],[-35,-9],[-39,-15],[-41,-22],[-48,-26],[-53,-33],[-58,-38],[-65,-42],[-67,-46],[-69,-52],[-73,-53],[-75,-48],[-73,-40],[-71,-30],[-70,-18],[-76,-14],[-81,-6],[-80,0]],
+[[-10,36],[-9,43],[-2,44],[-5,48],[2,51],[8,54],[10,57],[5,61],[14,67],[25,71],[40,68],[60,70],[80,73],[105,78],[130,72],[160,70],[180,68],[180,65],[170,60],[160,53],[155,58],[142,53],[140,47],[133,42],[127,38],[122,40],[118,38],[122,31],[118,24],[110,21],[108,15],[104,9],[100,13],[98,8],[103,1],[98,16],[94,17],[92,22],[88,22],[80,15],[77,8],[73,18],[67,24],[60,25],[57,22],[52,17],[44,12],[43,15],[39,21],[35,28],[34,31],[36,36],[27,37],[24,40],[22,37],[21,40],[13,45],[18,40],[15,38],[12,44],[8,44],[3,43],[-1,37]],
+[[-17,15],[-17,21],[-13,28],[-6,36],[10,37],[20,32],[32,31],[34,28],[39,18],[43,12],[51,12],[46,2],[40,-5],[40,-15],[35,-24],[32,-29],[27,-34],[19,-35],[15,-27],[12,-17],[13,-8],[9,-1],[9,4],[5,6],[-4,5],[-8,4],[-13,8]],
+[[44,-25],[47,-25],[50,-15],[49,-12],[44,-17]],
+[[114,-22],[114,-34],[118,-35],[123,-34],[131,-31],[138,-35],[141,-38],[147,-38],[150,-37],[153,-28],[153,-25],[146,-19],[142,-11],[136,-12],[136,-15],[130,-12],[125,-14],[121,-19]],
+[[-180,-90],[-180,-72],[-120,-74],[-60,-64],[-30,-77],[0,-70],[60,-67],[120,-66],[180,-70],[180,-90]],
+[[130,31],[132,34],[136,34],[140,36],[141,41],[140,42],[143,44],[145,43],[142,40],[140,35],[135,33]],
+[[-5,50],[1,51],[2,53],[-2,57],[-3,59],[-6,58],[-5,55],[-3,54],[-5,52]],
+[[-24,65],[-22,66.5],[-14,66.5],[-13,64.5],[-19,63.4]],
+[[95,5],[98,4],[106,-6],[104,-6],[100,-2]],[[105,-6],[114,-7],[114,-8.5],[105,-7]],[[109,1],[111,-3],[116,-4],[119,1],[117,7],[113,3]],
+[[131,-1],[141,-2],[150,-10],[143,-9],[138,-8],[132,-4]],[[172,-34],[178,-38],[176,-41],[172,-41]],[[172,-41],[174,-41.5],[171,-44],[167,-46],[166,-45]],
+[[120,18],[122,18],[124,12],[126,7],[122,7],[120,14]],[[-85,22],[-74,20],[-77,20],[-84,21.5]]];
+// t: d=pulling apart, s=one plate sinks, c=crashing, t=sliding past
+const BND=[
+{t:'d',p:[[-10,80],[-18,72],[-20,66],[-24,63],[-30,57],[-33,50],[-28,40],[-38,30],[-45,20],[-45,12],[-35,0],[-14,-2],[-13,-10],[-14,-20],[-12,-30],[-15,-40],[-12,-50],[0,-55]]},
+{t:'d',p:[[0,-55],[25,-50],[50,-40],[68,-26]]},{t:'d',p:[[68,-26],[66,-10],[60,4],[52,12],[44,12],[38,20],[33,28]]},
+{t:'d',p:[[68,-26],[90,-40],[120,-50],[150,-60],[180,-63]]},{t:'d',p:[[-180,-63],[-150,-60],[-115,-55],[-110,-35],[-112,-20],[-104,-5],[-102,10],[-107,20],[-113,30]]},
+{t:'d',p:[[40,10],[37,3],[34,-6],[35,-15]]},{t:'d',p:[[-130,50],[-129,43]]},
+{t:'t',p:[[-113,30],[-117,34],[-122,37.5],[-124.5,40.5]]},{t:'t',p:[[-130,51],[-137,58]]},
+{t:'s',p:[[-124.5,40.5],[-125,45],[-127,50]]},{t:'s',p:[[-145,59],[-155,56],[-165,53],[-180,51]]},
+{t:'s',p:[[180,51],[170,54],[162,52],[152,46],[145,41],[143,35],[142,30],[145,20],[144,12],[139,8]]},{t:'s',p:[[127,13],[127,4]]},
+{t:'s',p:[[120,-11],[105,-9],[100,-5],[95,0],[93,8],[94,15]]},{t:'s',p:[[-173,-15],[-177,-25],[-180,-33]]},{t:'s',p:[[180,-33],[176,-40]]},
+{t:'s',p:[[-80,2],[-81,-8],[-76,-16],[-72,-24],[-72,-35],[-75,-45],[-76,-52]]},{t:'s',p:[[-105,20],[-95,15],[-88,12],[-84,8]]},{t:'s',p:[[-60,18],[-61,11]]},
+{t:'c',p:[[48,32],[57,27],[62,25],[70,30],[75,34],[82,30],[90,28],[95,27],[97,22]]},{t:'c',p:[[6,45],[14,46],[20,42],[28,40],[40,38],[48,32]]}];
+const BC={d:'#e4572e',s:'#1c2430',c:'#7a4fc9',t:'#ffd23f'};
+const PL=[{n:'North American',lo:-100,la:50,d:250},{n:'South American',lo:-58,la:-12,d:270},{n:'Pacific',lo:-150,la:5,d:300},{n:'Nazca',lo:-92,la:-18,d:85},
+{n:'Eurasian',lo:80,la:55,d:10},{n:'African',lo:18,la:5,d:40},{n:'Indian',lo:78,la:12,d:20},{n:'Australian',lo:132,la:-28,d:25},{n:'Antarctic',lo:40,la:-76,d:0},
+{n:'Juan de Fuca',lo:-152,la:47,d:70},{n:'Philippine',lo:132,la:18,d:305},{n:'Cocos',lo:-97,la:8,d:40},{n:'Arabian',lo:45,la:22,d:35}];
+const EQ=[[-73.4,-38.1],[-147.7,61],[95.9,3.3],[142.4,38.3],[-122.55,37.75],[84.7,28.2],[-72.5,18.45],[37,37.2],[-102.5,18.2],[-72.7,-35.9],[-125,45],[70.3,23.4],[-118.5,34.2],[173,-42.7],[103.4,31],[29.9,40.7],[-121.9,37],[-73.6,-16.3],[159.8,52.6],[73.6,34.5],[139.1,35.3],[119.8,-0.2],[-178,-23],[125,8],[-76.6,-13.4],[-86,12],[-68,-23],[100.5,-0.7],[-164,54],[-19,64]];
+const VO=[[-122.2,46.2],[-121.8,46.85],[138.73,35.36],[15,37.75],[-155.3,19.4],[-110.6,44.4],[120.35,15.1],[105.4,-6.1],[-98.6,19],[-78.44,-0.68],[-71.9,-39.4],[-19.7,63.98],[37.35,-3.07],[14.43,40.82],[167.2,-77.5],[-152.7,60.5],[118,-8.25],[123.69,13.26],[175.57,-39.28],[130.66,31.58],[-90.88,14.47],[158.8,53.25],[-68.5,-23],[-61.2,16.7],[-91,-0.5],[-17,28.3]];
+const svgDefs=el('defs',{});const mk=el('marker',{id:'ah',viewBox:'0 0 10 10',refX:6,refY:5,markerWidth:4,markerHeight:4,orient:'auto-start-reverse'},svgDefs);el('path',{d:'M0 0L10 5L0 10z',fill:'#fff'},mk);
+LAND.forEach(p=>el('path',{d:path(p)+'Z',fill:'#d9a25f',stroke:'#a8743a','stroke-width':1.2,'stroke-linejoin':'round'}));
+const G={};for(const k of ['bnd','names','arr','eq','vo','ring','pins'])G[k]=el('g',{});
+BND.forEach(b=>el('path',{d:path(b.p),fill:'none',stroke:BC[b.t],'stroke-width':b.t=='t'?3.4:3,'stroke-linecap':'round','stroke-dasharray':b.t=='s'?'7 3':''},G.bnd));
+PL.forEach(p=>{const x=X(p.lo),y=Y(p.la),t=el('text',{x,y,'text-anchor':'middle','font-family':'Fredoka,sans-serif','font-size':14,fill:'#fff',stroke:'#0b3d5e','stroke-width':3,'paint-order':'stroke'},G.names);t.textContent=p.n;
+});
+EQ.forEach(q=>el('circle',{cx:X(q[0]),cy:Y(q[1]),r:5,fill:'#ffd23f',stroke:'#b8341a','stroke-width':1.5},G.eq));
+VO.forEach(v=>el('path',{d:`M${X(v[0])-6} ${Y(v[1])+5}L${X(v[0])} ${Y(v[1])-6}L${X(v[0])+6} ${Y(v[1])+5}Z`,fill:'#e4572e',stroke:'#fff','stroke-width':1.2},G.vo));
+el('path',{d:'M'+[[-75,-55],[-80,-20],[-85,10],[-110,25],[-125,45],[-150,58],[-180,52]].map(p=>X(p[0])+' '+Y(p[1])).join(' L')+' M'+[[180,52],[155,48],[143,35],[146,15],[128,5],[125,-5],[100,-8],[168,-15]].slice(0,7).map(p=>X(p[0])+' '+Y(p[1])).join(' L')+' M'+X(-175)+' '+Y(-15)+' L'+X(-178)+' '+Y(-35),fill:'none',stroke:'#ff6a1f','stroke-width':16,opacity:.55,'stroke-linecap':'round','stroke-linejoin':'round'},G.ring);
+const lay={bnd:true,names:false,arr:false,eq:false,vo:false,ring:false};
+const apply=()=>{for(const k in lay)G[k].style.display=lay[k]?'':'none';document.querySelectorAll('[data-ly]').forEach(b=>b.setAttribute('aria-pressed',!!lay[b.dataset.ly]))};
+document.querySelectorAll('[data-ly]').forEach(b=>b.addEventListener('click',()=>{lay[b.dataset.ly]=!lay[b.dataset.ly];apply();st.lay=lay;save()}));
+
+/* state */
+const st={case:null,solved:{},bq:{},pat:{}};function save(){try{localStorage.setItem('pmd-v1',JSON.stringify(st))}catch(e){}}
+
+/* step 1 cases + pins */
+const PINS=[{lo:-21,la:64.5},{lo:-122,la:37},{lo:86,la:28},{lo:-123,la:46.5},{lo:142,la:37},{lo:37,la:-2}];
+const CASES=[{t:'The Splitting Island',c:'A volcanic island sits right on top of an underwater mountain range. The ground here is pulling apart, and new crust forms.',a:0,m:'Pull apart'},
+ {t:'The Grinding Fault',c:'Two plates scrape past each other in California. No volcanoes, no new crust. Just lots of earthquakes.',a:1,m:'Slide past'},
+ {t:'The Tallest Pileup',c:'Two continents crashed together. Neither one sank, so the crust piled up into the tallest mountains on Earth.',a:2,m:'Push together: edges pile up'},
+ {t:'The Sinking Ocean Plate',c:'Off the coast of Washington and Oregon, a thin ocean plate slides under a continent. Volcanoes like Mount St. Helens line up inland.',a:3,m:'Push together: one plate sinks'}];
+PINS.forEach((p,i)=>{const g=el('g',{class:'pin',tabindex:0,role:'button','aria-label':'Pin '+(i+1),style:'cursor:pointer'},G.pins);
+  el('circle',{cx:X(p.lo),cy:Y(p.la),r:13,fill:'#fff',stroke:'#1c2430','stroke-width':2.5},g);
+  const t=el('text',{x:X(p.lo),y:Y(p.la)+5,'text-anchor':'middle','font-family':'Fredoka,sans-serif','font-size':15,fill:'#1c2430'},g);t.textContent=i+1;
+  const go=()=>pickPin(i);g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}})});
+function renderCases(){document.getElementById('caseList').innerHTML=CASES.map((c,i)=>`<button class="case ${st.solved[i]!=null?'solved':''}" data-case="${i}" aria-pressed="${st.case===i}"><h3>Case ${i+1}: ${c.t}</h3>${c.c}<span class="st">${st.solved[i]!=null?'<span class="ok">Solved: pin '+(c.a+1)+'. Cracker motion: '+c.m+'</span>':'Unsolved'}</span></button>`).join('');
+  const n=Object.keys(st.solved).length;document.getElementById('sc1').textContent=n+' / 4 solved'}
+document.getElementById('caseList').addEventListener('click',e=>{const b=e.target.closest('[data-case]');if(!b)return;st.case=+b.dataset.case;renderCases();
+  document.getElementById('fb1').innerHTML=`Case ${st.case+1}: now click the pin on the map where this happens.`;document.getElementById('map').scrollIntoView({block:'nearest',behavior:'smooth'})});
+const PN=['Iceland','San Francisco, California','Mount Everest, the Himalayas','Mount St. Helens, Washington','Japan','East Africa'];
+function pickPin(i){const fb=document.getElementById('fb1');if(st.case==null){fb.textContent='Pick a case file first.';return}
+  const c=CASES[st.case];if(c.a===i){st.solved[st.case]=i;fb.innerHTML=`<span class="ok">Case closed!</span> Pin ${i+1} is <b>${PN[i]}</b>. In your cracker model this was <b>${c.m.toLowerCase()}</b>.`;st.case=null}
+  else fb.innerHTML=`<span class="no">Not this one.</span> Pin ${i+1} is ${PN[i]}. Read the clue again and try another pin.`;
+  renderCases();save()}
+
+/* step 2 boundary spots */
+const SPOTS=[{k:'A',lo:-30,la:20,n:'Middle of the Atlantic Ocean',p:'North American and African plates',a:'Apart'},{k:'B',lo:-78,la:-20,n:'West coast of South America',p:'Nazca and South American plates',a:'Together'},
+ {k:'C',lo:76,la:34,n:'Between India and Asia',p:'Indian and Eurasian plates',a:'Together'},{k:'D',lo:-114,la:28,n:'California coast',p:'Pacific and North American plates',a:'Sliding past'},{k:'E',lo:39,la:10,n:'East Africa',p:'African plate splitting in two',a:'Apart'}];
+SPOTS.forEach(s=>{const g=el('g',{},G.pins);el('rect',{x:X(s.lo)-11,y:Y(s.la)-11,width:22,height:22,rx:5,fill:'#1c2430',stroke:'#fff','stroke-width':2},g);
+  const t=el('text',{x:X(s.lo),y:Y(s.la)+5,'text-anchor':'middle','font-family':'Fredoka,sans-serif','font-size':14,fill:'#fff'},g);t.textContent=s.k});
+// arrow pairs at each spot: [dx,dy offset of arrow centre in map px, direction deg (0=north)]
+const AR={A:[[-22,0,270],[22,0,90]],B:[[-24,0,90],[24,0,270]],C:[[0,22,0],[0,-22,180]],D:[[-17,17,315],[17,-17,135]],E:[[-22,0,270],[22,0,90]]};
+SPOTS.forEach(s=>AR[s.k].forEach(([dx,dy,d])=>{const r=d*Math.PI/180,cx=X(s.lo)+dx,cy=Y(s.la)+dy,l=15;
+  el('line',{x1:cx-Math.sin(r)*l,y1:cy+Math.cos(r)*l,x2:cx+Math.sin(r)*l,y2:cy-Math.cos(r)*l,stroke:'#fff','stroke-width':5,'marker-end':'url(#ah)'},G.arr)}));
+const OPT=['Apart','Together','Sliding past'];
+const WHY={Apart:'They pull apart, so magma rises and makes new crust.',Together:'They push together. Look for trenches, volcanoes or mountains.','Sliding past':'They grind past each other and cause earthquakes.'};
+function renderBQ(){document.getElementById('bq').innerHTML=SPOTS.map((s,i)=>{const v=st.bq[i];return `<div><span><b>Spot ${s.k}: ${s.n}</b><small>${s.p}</small>${v?`<small class="${v==s.a?'ok':'no'}">${v==s.a?'✓ '+WHY[s.a]:'Look at the arrows again.'}</small>`:''}</span><span class="opts">${OPT.map(o=>`<button data-bq="${i}" data-o="${o}" aria-pressed="${v==o}">${o}</button>`).join('')}</span></div>`}).join('');
+  document.getElementById('sc2').textContent=SPOTS.filter((s,i)=>st.bq[i]==s.a).length+' / 5 correct'}
+document.getElementById('bq').addEventListener('click',e=>{const b=e.target.closest('[data-bq]');if(!b)return;st.bq[b.dataset.bq]=b.dataset.o;renderBQ();save()});
+
+/* step 3 pattern */
+const PQ=[{q:'Where are most of the earthquakes?',o:['Spread evenly over the whole map','Along the plate boundaries','In the middle of the continents'],a:1},
+ {q:'Which ocean has the most earthquakes and volcanoes around its edges?',o:['Atlantic Ocean','Indian Ocean','Pacific Ocean'],a:2},
+ {q:'What kind of boundary do most volcanoes sit next to?',o:['Where one plate sinks','Where plates slide past','Where two continents crash'],a:0},
+ {q:'Two volcanoes on the map are far from any boundary. Which ones?',o:['Hawaii and Yellowstone','Mount Fuji and Mount St. Helens','Vesuvius and Etna'],a:0}];
+function renderPat(){document.getElementById('pat').innerHTML=PQ.map((p,i)=>{const v=st.pat[i];return `<div class="pcard"><h3>${p.q}</h3><div class="opts">${p.o.map((o,j)=>`<button data-pq="${i}" data-j="${j}" aria-pressed="${v===j}">${o}</button>`).join('')}</div>${v!=null?`<div class="${v==p.a?'ok':'no'}" style="margin-top:8px">${v==p.a?(i==3?'✓ Mystery spotted! You will solve it in Step 4.':'✓ Nice detective work.'):'Turn on the layers and look again.'}</div>`:''}</div>`}).join('');
+  const n=PQ.filter((p,i)=>st.pat[i]===p.a).length;document.getElementById('sc3').textContent=n+' / 4';document.getElementById('ring').hidden=st.pat[1]!==2}
+document.getElementById('pat').addEventListener('click',e=>{const b=e.target.closest('[data-pq]');if(!b)return;st.pat[b.dataset.pq]=+b.dataset.j;renderPat();save()});
+document.getElementById('ringBtn').addEventListener('click',()=>{lay.ring=!lay.ring;lay.eq=lay.vo=true;apply();document.getElementById('map').scrollIntoView({block:'nearest',behavior:'smooth'})});
+
+function start(d){Object.assign(st,d||{});if(st.lay)Object.assign(lay,st.lay);apply();renderCases();renderBQ();renderPat();}
+let saved={};try{saved=JSON.parse(localStorage.getItem('pmd-v1')||'{}')}catch(e){}start(saved);
+}
+</script>
+<script src="../shared/lab-tools.js" defer></script>
+</body>
+</html>
