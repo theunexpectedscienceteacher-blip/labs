@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continental Crumble</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a22);--ink:light-dark(#1c2430,#eef2f5);--soft:light-dark(#5b6672,#a9b5c0);--sea:#0d5c8a;--cr:#d9a25f;--mag:#e4572e;--card:light-dark(#f3f6f8,#18262f);--line:light-dark(#d5dde3,#2c3d48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 system-ui,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,'Trebuchet MS',system-ui,sans-serif;line-height:1.08;margin:0}
+.wrap{max-width:1100px;margin:auto;padding:0 18px}
+button,select,textarea{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:12px;border:2px solid transparent;padding:8px 16px;font-weight:800;cursor:pointer}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sea);color:#fff;padding:26px 0 30px}
+.top .pv{display:inline-block;background:#ffffff22;border-radius:99px;padding:4px 12px;font-size:14px;font-weight:700}
+.top h1{font-size:clamp(34px,6vw,52px);margin:10px 0 6px}
+.top p{margin:0;max-width:62ch;color:#dcecf6}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.steps a{color:#fff;text-decoration:none;background:#ffffff1f;border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px}
+.steps a.off{opacity:.55}
+</style>
+<header class="top"><div class="wrap">
+  <a class="pv" href="../" style="color:#fff;text-decoration:none">&larr; Lab Library</a>
+  <h1>Continental Crumble</h1>
+  <p>Graham crackers are the plates. Frosting is the mantle. Move them and find out what happens where plates meet.</p>
+  <nav class="steps" aria-label="Lab steps">
+    <a href="#predict">1. Predict</a><a href="#move">2. Move the crackers</a><a href="#change">3. Change the plates</a>
+    <a href="#data">4. Collect data</a><a href="#earth">5. Real Earth</a><a href="#critique">6. Critique</a><a href="#cer">7. CER</a>
+  </nav>
+</div></header>
+
+<style>
+section{padding:30px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(26px,4vw,34px);margin-bottom:6px}
+.lead{color:var(--soft);margin:0 0 18px;max-width:70ch}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.pcard{background:var(--card);border-radius:16px;padding:16px}
+.pcard h3{font-size:20px;margin-bottom:8px}
+.pcard select{width:100%;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
+.pcard textarea{width:100%;margin-top:8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px;min-height:70px}
+</style>
+<section id="predict"><div class="wrap">
+  <h2>1. Predict</h2>
+  <p class="lead">Two plates of Earth’s crust can pull apart, push together or slide past each other. What do you think happens at each kind of meeting?</p>
+  <div class="pgrid">
+    <div class="pcard"><h3>Pull apart</h3>
+      <select id="p-div" aria-label="Prediction for pull apart"><option value="">Choose a prediction</option><option>A gap opens up</option><option>The edges crumple up</option><option>The edges grind and jerk</option><option>Nothing happens</option></select>
+      <textarea id="pw-div" aria-label="Why, for pull apart" placeholder="Why do you think so?"></textarea></div>
+    <div class="pcard"><h3>Push together</h3>
+      <select id="p-con" aria-label="Prediction for push together"><option value="">Choose a prediction</option><option>A gap opens up</option><option>The edges crumple up</option><option>The edges grind and jerk</option><option>Nothing happens</option></select>
+      <textarea id="pw-con" aria-label="Why, for push together" placeholder="Why do you think so?"></textarea></div>
+    <div class="pcard"><h3>Slide past</h3>
+      <select id="p-tra" aria-label="Prediction for slide past"><option value="">Choose a prediction</option><option>A gap opens up</option><option>The edges crumple up</option><option>The edges grind and jerk</option><option>Nothing happens</option></select>
+      <textarea id="pw-tra" aria-label="Why, for slide past" placeholder="Why do you think so?"></textarea></div>
+  </div>
+  <div class="note">As you work, keep asking three questions at every boundary: <b>Where does the material go?</b> Is crust being <b>created, destroyed, or neither</b>? Where would you expect <b>earthquakes</b>?</div>
+</div></section>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.lab{grid-template-columns:1fr}}
+.stage{background:#bfe3f5;border-radius:18px;overflow:hidden;position:relative}
+.stage svg{display:block;width:100%;height:auto}
+.cap{position:absolute;left:12px;top:10px;background:#ffffffe6;color:#1c2430;border-radius:10px;padding:5px 10px;font-weight:800;font-size:14px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ctrl button{background:var(--card);color:var(--ink);border-color:var(--line)}
+.ctrl button[aria-pressed=true]{background:var(--mag);color:#fff;border-color:var(--mag)}
+.ctrl .go{background:var(--sea);color:#fff}
+.obs{background:var(--card);border-radius:14px;padding:14px 16px;min-height:96px}
+.obs b{color:var(--mag)}
+.note{border-left:5px solid var(--cr);background:var(--card);border-radius:0 14px 14px 0;padding:12px 14px;margin-top:14px;font-size:15.5px}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft)}
+td select{min-height:44px;width:100%;min-width:96px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 8px}
+.ok{color:#14895a;font-weight:800}.no{color:var(--mag);font-weight:800}
+</style>
+<style>
+.vt{display:flex;gap:6px;margin-bottom:8px}
+.vt button{min-height:40px;padding:6px 14px;background:var(--card);color:var(--ink);border-color:var(--line);font-size:15px}
+.vt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.stage canvas{display:block;width:100%;height:auto}
+.zl{position:absolute;right:12px;top:10px;background:#1c2430d9;color:#fff;border-radius:10px;padding:5px 10px;font-weight:700;font-size:13px}
+.shake{animation:shk .5s}
+@keyframes shk{0%,100%{transform:none}20%{transform:translate(-8px,3px)}40%{transform:translate(7px,-4px)}60%{transform:translate(-5px,2px)}80%{transform:translate(4px,-2px)}}
+.game{background:var(--card);border-radius:16px;padding:16px;margin-top:16px}
+.game h3{font-size:21px;margin-bottom:4px}
+.meter{height:22px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd23f,#e4572e);border-radius:99px}
+.hold{background:var(--mag);color:#fff;user-select:none;-webkit-user-select:none;touch-action:none}
+.qlog{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.qlog span{background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:700;font-size:14px}
+.mis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;margin-top:10px}
+.mis div{background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:10px;font-weight:700;font-size:15px}
+.mis div.now{border-color:var(--mag)}
+.mis div.won{border-color:#14895a;background:light-dark(#e7f6ec,#163a2a)}
+.stars{font-size:22px;letter-spacing:2px;color:#f4b942}
+</style>
+<section id="move"><div class="wrap">
+  <h2>2. Move the crackers</h2>
+  <p class="lead">Both crackers are continental crust, sitting on a layer of frosting. Pick a motion, press Run, and watch the edges. Then record what you saw.</p>
+  <div class="lab">
+    <div>
+      <div class="vt" role="group" aria-label="View"><button data-v2="c" aria-pressed="true">Cracker view</button><button data-v2="p" aria-pressed="false">Particle zoom</button></div>
+      <div class="stage" id="stg2"><span class="cap" id="cap2">Side view</span><canvas id="p2" width="800" height="360" hidden aria-label="Particle zoom animation"></canvas><span class="zl" id="zl2" hidden>Particle zoom: sped up millions of times</span><svg id="s2" viewBox="0 0 800 360" role="img" aria-label="Animation of two crackers on frosting"></svg></div>
+      <div class="ctrl" role="group" aria-label="Motion">
+        <button data-m="div" aria-pressed="true">Pull apart</button><button data-m="con" aria-pressed="false">Push together</button><button data-m="tra" aria-pressed="false">Slide past</button>
+        <button class="go" id="run2">Run ▶</button>
+      </div>
+    </div>
+    <div>
+      <div class="obs" id="obs2" aria-live="polite">Pick a motion and press <b>Run</b>.</div>
+      <table><thead><tr><th>Motion</th><th>What I saw</th><th>Crust is…</th></tr></thead><tbody id="t2"></tbody></table>
+    </div>
+  </div>
+  <div class="game" id="fault">
+    <h3>Fault challenge: make an earthquake</h3>
+    <div>Real faults are stuck most of the time. Press and hold to push the plates. Stress builds up until the fault suddenly slips. The longer the stress builds, the bigger the quake.</div>
+    <div class="meter" aria-hidden="true"><i id="fm"></i></div>
+    <div class="ctrl" style="margin:0"><button class="hold" id="hold">Hold to push</button><span id="fmsg" aria-live="polite" style="align-self:center;font-weight:800"></span></div>
+    <div class="qlog" id="qlog"></div>
+  </div>
+  <div class="note"><b>Model check:</b> the frosting is soft and sticky, so it’s easy to think Earth’s mantle is a liquid. It isn’t. The mantle is mostly <b>solid rock</b> that flows very slowly, a few centimeters a year, about as fast as your fingernails grow. And a real plate is more than crust: it is the crust <b>plus the stiff top layer of the mantle</b>. Continents don’t float around on their own. They ride along as part of the plates.</div>
+</div></section>
+
+<section id="change"><div class="wrap">
+  <h2>3. Change the plates</h2>
+  <p class="lead">Real plates are made of two kinds of crust. <b>Continental crust</b> is thick and light, like a graham cracker. <b>Oceanic crust</b> is thin and dense, like a thin wafer, and sits under the ocean. Choose a plate for each side and a motion, then run it.</p>
+  <div class="lab">
+    <div>
+      <div class="vt" role="group" aria-label="View"><button data-v3="c" aria-pressed="true">Cracker view</button><button data-v3="p" aria-pressed="false">Particle zoom</button></div>
+      <div class="stage" id="stg3"><span class="cap" id="cap3">Side view</span><canvas id="p3" width="800" height="360" hidden aria-label="Particle zoom animation"></canvas><span class="zl" id="zl3" hidden>Particle zoom: sped up millions of times</span><svg id="s3" viewBox="0 0 800 360" role="img" aria-label="Animation of two plates meeting"></svg></div>
+      <div class="ctrl" role="group" aria-label="Left plate">
+        <span style="align-self:center;font-weight:800">Left:</span><button data-l="c" aria-pressed="true">Continental</button><button data-l="o" aria-pressed="false">Oceanic</button>
+        <span style="align-self:center;font-weight:800;margin-left:6px">Right:</span><button data-r="c" aria-pressed="false">Continental</button><button data-r="o" aria-pressed="true">Oceanic</button>
+      </div>
+      <div class="ctrl" role="group" aria-label="Motion">
+        <button data-m3="con" aria-pressed="true">Push together</button><button data-m3="div" aria-pressed="false">Pull apart</button>
+        <button class="go" id="run3">Run ▶</button>
+      </div>
+    </div>
+    <div>
+      <div class="obs" id="obs3" aria-live="polite">Set up your plates and press <b>Run</b>. Every new setup you run is added to the table.</div>
+      <div class="game" style="margin:12px 0">
+        <h3>Landform missions <span class="stars" id="stars"></span></h3>
+        <div id="mnow">Earn a star for every landform you can build. Pick plates and a motion, then press Run.</div>
+        <div class="mis" id="mis"></div>
+      </div>
+      <table><thead><tr><th>Plates</th><th>Motion</th><th>What formed</th><th>Crust is…</th></tr></thead><tbody id="t3"><tr><td colspan="4" style="color:var(--soft)">No runs yet. Try at least four setups.</td></tr></tbody></table>
+    </div>
+  </div>
+  <div class="pgrid" style="margin-top:18px">
+    <div class="pcard"><h3>Think about it</h3>When an oceanic plate pushes into a continental plate, which one sinks? Use the words <i>dense</i> and <i>thick</i>.
+      <textarea id="q3" aria-label="Which plate sinks and why"></textarea></div>
+    <div class="pcard"><h3>Compare</h3>Which setup made mountains but no volcanoes? How is it different from the setups that made volcanoes?
+      <textarea id="q3b" aria-label="Mountains but no volcanoes"></textarea></div>
+  </div>
+</div></section>
+
+<style>
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.row label{display:grid;gap:4px;font-weight:800;font-size:15px}
+.row select{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
+.row input[type=range]{width:220px;accent-color:var(--mag);height:44px}
+.track{background:var(--mantle,#f3c08a);border-radius:14px;padding:16px 14px;color:#1c2430}
+.bar{position:relative;height:46px;border-radius:10px;background:#f3c08a}
+.bar .pl{position:absolute;top:6px;height:34px;border-radius:6px;background:#d9a25f;border:3px solid #a8743a}
+.bar .gap{position:absolute;top:0;height:46px;background:#e4572e;opacity:.85;border-radius:4px}
+.scale{display:flex;justify-content:space-between;font-size:13px;margin-top:4px}
+.math{font-size:17px;margin-top:10px;font-weight:700}
+.math b{color:#b8341a}
+#g4{width:100%;height:280px;display:block;background:var(--card);border-radius:14px;margin-top:8px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btns button{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btns .go{background:var(--sea);color:#fff;border-color:var(--sea)}
+</style>
+<section id="data"><div class="wrap">
+  <h2>4. Collect data</h2>
+  <p class="lead">Real plates move a few centimeters a year. That sounds tiny, but Earth has millions of years. Pick a real boundary, set the time, and find out how far the plates move.</p>
+  <div class="lab">
+    <div>
+      <div class="row">
+        <label>Boundary<select id="place"></select></label>
+        <label><span>Time: <span id="yrsv">10</span> million years</span><input type="range" id="yrs" min="1" max="50" value="10" aria-label="Time in millions of years"></label>
+      </div>
+      <div class="track">
+        <div class="bar" id="bar4"><div class="pl" id="pl4a"></div><div class="gap" id="gap4"></div><div class="pl" id="pl4b"></div></div>
+        <div class="scale"><span>0 km</span><span>500</span><span>1,000</span><span>1,500</span><span>2,000</span><span>2,500 km</span></div>
+        <div class="math" id="math4" aria-live="polite"></div>
+      </div>
+      <div class="btns"><button class="go" id="rec4">Record this trial</button><button id="clr4">Clear table</button></div>
+      <svg id="g4" role="img" aria-label="Graph of distance moved against time"></svg>
+    </div>
+    <div>
+      <table><thead><tr><th>Boundary</th><th>Speed (cm/yr)</th><th>Time (million yr)</th><th>Distance (km)</th></tr></thead><tbody id="t4"><tr><td colspan="4" style="color:var(--soft)">No trials yet. Record at least 3 times for 2 different boundaries.</td></tr></tbody></table>
+      <div class="pcard" style="margin-top:14px"><h3>Look at your data</h3>Which boundary moved the farthest in the same amount of time? How does the graph show that?
+        <textarea id="q4a" aria-label="Which boundary moved farthest"></textarea></div>
+      <div class="pcard" style="margin-top:14px"><h3>Do the math</h3>The Atlantic Ocean widens about 2.5 cm per year. How much wider will it get in 100 million years? Show your work.
+        <textarea id="q4b" aria-label="Atlantic in 100 million years"></textarea></div>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:12px;font-size:14px">Speeds are rounded averages from the U.S. Geological Survey and geology references. Real plates speed up and slow down a little over time.</p>
+</div></section>
+
+<style>
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.place{background:var(--card);border-radius:16px;padding:16px;border-top:6px solid var(--cr)}
+.place h3{font-size:20px;margin-bottom:6px}
+.place p{margin:0 0 10px;font-size:15.5px}
+.place select{width:100%;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
+.hist{margin-top:16px;background:var(--sea);color:#fff;border-radius:16px;padding:16px 18px}
+.hist h3{font-size:21px;margin-bottom:6px}
+</style>
+<section id="earth"><div class="wrap">
+  <h2>5. See the real Earth</h2>
+  <p class="lead">Every cracker result happens somewhere on Earth. Read each place and choose the cracker motion that matches it.</p>
+  <div class="places" id="t5"></div>
+  <div class="hist"><h3>The scientist who saw it first</h3>In 1912, Alfred Wegener said the continents had once been joined together and had slowly moved apart. He had good evidence, like matching fossils and rocks on different continents. But he couldn’t explain what made the continents move, so many scientists didn’t believe him. About 50 years later, discoveries about sea-floor spreading at ridges like the Mid-Atlantic Ridge helped explain it.</div>
+</div></section>
+
+<style>
+.crit{display:grid;gap:10px}
+.crit div{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:10px 14px}
+@media(max-width:600px){.crit div{grid-template-columns:1fr}}
+.crit select{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
+.crit small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+</style>
+<section id="critique"><div class="wrap">
+  <h2>6. Critique the model</h2>
+  <p class="lead">Every model gets some things right and some things wrong. Decide whether each part of the cracker model is like the real Earth or not.</p>
+  <div class="crit" id="t6"></div>
+  <div class="pcard" style="margin-top:14px"><h3>Fix the model</h3>Pick one thing the cracker model gets wrong. How could you change the model to make it more like the real Earth?
+    <textarea id="q6" aria-label="Fix the model"></textarea></div>
+</div></section>
+
+<style>
+.lv{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.lv button{background:var(--card);color:var(--ink);border-color:var(--line)}
+.lv button[aria-pressed=true]{background:var(--sea);color:#fff;border-color:var(--sea)}
+.cer{display:grid;gap:12px}
+.cer label{display:grid;gap:4px;font-weight:800}
+.cer textarea{width:100%;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px;min-height:80px;font-weight:400}
+.cer .hint{font-weight:400;color:var(--soft);font-size:15px}
+.bank{display:flex;flex-wrap:wrap;gap:6px}
+.bank span{background:var(--cr);color:#1c2430;border-radius:99px;padding:4px 12px;font-weight:800;font-size:15px}
+.q7{font-size:19px;font-weight:800;margin:0 0 12px}
+</style>
+<section id="cer"><div class="wrap">
+  <h2>7. Write a CER</h2>
+  <p class="q7">Why do volcanoes form where an oceanic plate meets a continental plate, but not where two continental plates crash together?</p>
+  <div class="lv" role="group" aria-label="Level"><button data-lv="on" aria-pressed="true">Standard</button><button data-lv="sup" aria-pressed="false">Guided</button><button data-lv="adv" aria-pressed="false">Challenge</button></div>
+  <div class="cer" id="lv-on">
+    <label>Claim <span class="hint">Answer the question in one sentence.</span><textarea id="c-claim"></textarea></label>
+    <label>Evidence <span class="hint">What did you see in steps 3 and 5?</span><textarea id="c-ev"></textarea></label>
+    <label>Reasoning <span class="hint">Explain why your evidence supports your claim. Use the words dense and sinks.</span><textarea id="c-re"></textarea></label>
+  </div>
+  <div class="cer" id="lv-sup" hidden>
+    <div class="bank" aria-label="Word bank"><span>dense</span><span>thick</span><span>sinks</span><span>melts</span><span>magma</span><span>trench</span><span>piles up</span><span>mountains</span></div>
+    <label>Claim <span class="hint">Start with: “Volcanoes form when an oceanic plate meets a continental plate because…”</span><textarea id="cs-claim"></textarea></label>
+    <label>Evidence <span class="hint">Start with: “In the model, when I pushed an oceanic plate into a continental plate, I saw… When I pushed two continental plates together, I saw…”</span><textarea id="cs-ev"></textarea></label>
+    <label>Reasoning <span class="hint">Start with: “The oceanic plate sinks because it is more ___. As it sinks into the mantle, rock ___ and makes ___. Continental plates are thick and light, so they…”</span><textarea id="cs-re"></textarea></label>
+  </div>
+  <div class="cer" id="lv-adv" hidden>
+    <label>Claim <span class="hint">Answer the question in one sentence.</span><textarea id="ca-claim"></textarea></label>
+    <label>Evidence <span class="hint">Use evidence from at least two steps, including one real place from step 5. Why does Cascadia have volcanoes but the Himalayas don’t?</span><textarea id="ca-ev"></textarea></label>
+    <label>Reasoning <span class="hint">Explain the science, including density. Then name one limit of the cracker model and how it affects your answer.</span><textarea id="ca-re"></textarea></label>
+  </div>
+  <div class="btns"><button class="go" id="copy7">Copy my answers</button><span id="copied" style="align-self:center;font-weight:800" aria-live="polite"></span></div>
+</div></section>
+
+<style>
+footer{padding:22px 0 40px;color:var(--soft);font-size:14.5px}
+</style>
+<footer><div class="wrap">Your work saves only in this browser on this device. No logins and no student data collected.<br>© 2026 The Unexpected Science Teacher</div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const C={sky:'#bfe3f5',sea:'#2f8fc4',mantle:'#f3c08a',mantleD:'#e7a564',cont:'#d9a25f',contD:'#a8743a',oce:'#6f5643',oceD:'#4a3a2d',mag:'#e4572e',lava:'#ff8a3d',ink:'#1c2430'};
+const st={m2:'div',L:'c',R:'o',m3:'con',done2:{},runs3:[],sel2:{}};
+const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+const el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
+const pts=a=>a.map(p=>p.join(',')).join(' ');
+
+function holes(g,x0,x1,y,col){for(let x=x0+16;x<x1-8;x+=26)g.appendChild(el('circle',{cx:x,cy:y,r:2.6,fill:col}))}
+function label(g,x,y,t,anchor){const b=el('g',{});const tx=el('text',{x,y,'text-anchor':anchor||'middle','font-family':'Nunito,sans-serif','font-weight':800,'font-size':17,fill:C.ink,stroke:'#ffffff',"stroke-width":5,'paint-order':'stroke'});tx.textContent=t;b.appendChild(tx);g.appendChild(b)}
+function volcano(g,x,base,h,lava){if(h<2)return;g.appendChild(el('polygon',{points:pts([[x-46*h/60,base],[x-8,base-h],[x+8,base-h],[x+46*h/60,base]]),fill:'#8b5a3c'}));if(lava)g.appendChild(el('polygon',{points:pts([[x-8,base-h],[x+8,base-h],[x+3,base-h-10*h/60],[x-3,base-h-10*h/60]]),fill:C.lava}))}
+function quake(g,x,y,s){const r=[];for(let i=0;i<10;i++){const a=i/10*Math.PI*2,d=i%2?10*s:22*s;r.push([x+Math.cos(a)*d,y+Math.sin(a)*d])}g.appendChild(el('polygon',{points:pts(r),fill:'#ffd23f',stroke:C.mag,'stroke-width':2}))}
+
+/* side view of two plates. kinds: c or o. motion con/div. t 0..1 */
+function side(svg,L,R,m,t){
+  svg.innerHTML='';const g=el('g',{});svg.appendChild(g);
+  const top=230,cx=400,e=ease(t);
+  g.appendChild(el('rect',{x:0,y:0,width:800,height:360,fill:C.sky}));
+  g.appendChild(el('rect',{x:0,y:top+8,width:800,height:130,fill:C.mantle}));
+  for(let i=0;i<6;i++)g.appendChild(el('path',{d:`M${i*150-40} ${300+i%2*18} q40 -14 80 0 t80 0`,stroke:C.mantleD,'stroke-width':3,fill:'none',opacity:.6}));
+  const thick=k=>k=='c'?{y0:top-38,y1:top+14}:{y0:top-8,y1:top+12};
+  const oceanAbove=(x0,x1)=>g.appendChild(el('rect',{x:x0,y:150,width:x1-x0,height:top-8-150,fill:C.sea,opacity:.85}));
+  const draw=(x0,x1,k,mod)=>{const T=thick(k),col=k=='c'?C.cont:C.oce,d=k=='c'?C.contD:C.oceD;
+    if(mod){g.appendChild(el('polygon',{points:pts(mod),fill:col,stroke:d,'stroke-width':3,'stroke-linejoin':'round'}))}
+    else g.appendChild(el('rect',{x:x0,y:T.y0,width:x1-x0,height:T.y1-T.y0,rx:4,fill:col,stroke:d,'stroke-width':3}));
+    if(!mod)holes(g,x0,x1,(T.y0+T.y1)/2,d)};
+  let msg='';
+  if(m=='div'){
+    const gap=e*90,lx=cx-gap/2,rx=cx+gap/2;
+    if(L=='o'&&R=='o')oceanAbove(0,800);else{if(L=='o')oceanAbove(0,rx);if(R=='o')oceanAbove(lx,800)}
+    const ridge=e*(L=='o'&&R=='o'?34:18);
+    g.appendChild(el('path',{d:`M${lx-6} ${top+12} Q${cx} ${top+12-ridge*2.2} ${rx+6} ${top+12} Z`,fill:C.mag,opacity:.9}));
+    draw(20,lx,L);draw(rx,780,R);
+    if(e>.55){label(g,cx,140,L=='c'&&R=='c'?'Rift valley':(L=='o'&&R=='o'?'Mid-ocean ridge':'New crust'),'middle')}
+    msg=L=='c'&&R=='c'?'A gap opened and frosting rose into it. On Earth, a continent can split here and make a <b>rift valley</b>. Small <b>earthquakes</b> happen here too.':
+      L=='o'&&R=='o'?'A gap opened and frosting rose up into a ridge. On the sea floor, magma fills the gap and makes <b>new oceanic crust</b> along a <b>mid-ocean ridge</b>. Small <b>earthquakes</b> happen here too.':
+      'A gap opened and frosting rose into it. Magma fills the gap and makes <b>new crust</b>. Small <b>earthquakes</b> happen here too.';
+  } else {
+    const push=e*60,lx=cx+push*0.3,rx=cx-push*0.3;
+    if(L=='c'&&R=='c'){
+      const h=e*105;draw(20,cx+6,'c');draw(cx-6,780,'c');
+      const b=top-38;g.appendChild(el('polygon',{points:pts([[cx-80,b+6],[cx-50,b-h*.6],[cx-28,b-h*.45],[cx,b-h],[cx+24,b-h*.55],[cx+52,b-h*.7],[cx+80,b+6]]),fill:C.cont,stroke:C.contD,'stroke-width':3,'stroke-linejoin':'round'}));
+      if(e>.6)label(g,cx,b-h-14,'Mountains');
+      msg='The edges crumpled and piled up. Both plates are thick and light, so neither one sinks. On Earth this makes tall <b>mountains</b>, like the Himalayas. The crashing plates cause <b>earthquakes</b> too.';
+    } else {
+      const sub=L=='o'&&R=='o'?'L':(L=='o'?'L':'R');
+      const dip=e*95;
+      if(sub=='L'){
+        if(R=='o')oceanAbove(0,800);else oceanAbove(0,cx);
+        draw(cx-10,780,R);
+        const T=thick('o');draw(0,0,'o',[[20,T.y0],[cx-30,T.y0],[cx+60,T.y0+dip],[cx+60,T.y1+dip+8],[cx-40,T.y1],[20,T.y1]]);
+        g.appendChild(el('polygon',{points:pts([[cx-50,top-8],[cx-10,top-8+e*26],[cx+10,top-8]]),fill:'#0b3d5e'}));
+        const vx=cx+130,base=R=='c'?top-38:top-8;volcano(g,vx,base,e*(R=='c'?70:95),e>.5);
+        if(e>.55){label(g,cx-30,top+58,'Trench','middle');label(g,vx,base-e*(R=='c'?70:95)-18,R=='c'?'Volcanoes':'Volcanic islands')}
+      } else {
+        oceanAbove(cx,800);draw(20,cx+10,L);
+        const T=thick('o');draw(0,0,'o',[[780,T.y0],[cx+30,T.y0],[cx-60,T.y0+dip],[cx-60,T.y1+dip+8],[cx+40,T.y1],[780,T.y1]]);
+        g.appendChild(el('polygon',{points:pts([[cx+50,top-8],[cx+10,top-8+e*26],[cx-10,top-8]]),fill:'#0b3d5e'}));
+        const vx=cx-130;volcano(g,vx,top-38,e*70,e>.5);
+        if(e>.55){label(g,cx+40,top+58,'Trench');label(g,vx,top-38-e*70-18,'Volcanoes')}
+      }
+      if(e>.3)g.appendChild(el('text',{x:sub=='L'?cx+70:cx-70,y:top+110+dip*.3,'text-anchor':'middle','font-family':'Nunito','font-size':15,'font-weight':700,fill:C.ink}));
+      msg=L!=R?'The thin, dense oceanic plate slid <b>under</b> the thick continental plate and sank into the mantle. That made a deep <b>trench</b> at the edge and <b>volcanoes</b> on the continent. Sinking plates also cause the <b>biggest earthquakes</b> on Earth.':
+        'One oceanic plate (the older, denser one) sank under the other. That made a deep <b>trench</b> and a curved line of <b>volcanic islands</b>, like Japan. Strong <b>earthquakes</b> happen here too.';
+    }
+  }
+  return msg;
+}
+
+/* top view for sliding past */
+function topView(svg,t){
+  svg.innerHTML='';const g=el('g',{});svg.appendChild(g);
+  g.appendChild(el('rect',{x:0,y:0,width:800,height:360,fill:C.mantle}));
+  const s=Math.round(t*8),off=s*9-(t>0.99?0:0);
+  const jag=x=>{const p=[];for(let y=-10;y<=370;y+=30)p.push([x+(Math.floor((y+10)/30)%2?9:-9),y]);return p};
+  const J=jag(400);
+  g.appendChild(el('polygon',{points:pts([[40,-10],...J,[40,370]]),fill:C.cont,stroke:C.contD,'stroke-width':3,transform:`translate(0 ${-off})`}));
+  g.appendChild(el('polygon',{points:pts([[760,-10],...J,[760,370]]),fill:C.cont,stroke:C.contD,'stroke-width':3,transform:`translate(0 ${off})`}));
+  for(let r=0;r<6;r++)for(let c=0;c<5;c++){g.appendChild(el('circle',{cx:90+c*60,cy:30+r*60-off,r:3,fill:C.contD}));g.appendChild(el('circle',{cx:470+c*60,cy:30+r*60+off,r:3,fill:C.contD}))}
+  g.appendChild(el('path',{d:'M200 330 v-60 m-12 12 l12 -12 l12 12',stroke:C.ink,'stroke-width':4,fill:'none'}));
+  g.appendChild(el('path',{d:'M600 30 v60 m-12 -12 l12 12 l12 -12',stroke:C.ink,'stroke-width':4,fill:'none'}));
+  if(t>0&&t<1&&s%2)quake(g,400,120+s*14,1.2);
+  if(t>=1){quake(g,400,180,1);label(g,400,40,'Earthquakes')}
+  return 'The jagged edges stuck, then jerked past each other in little jumps. No gap opened and nothing piled up. Each jerk is an <b>earthquake</b>, like along the San Andreas Fault in California.';
+}
+
+const anim=(fn,done)=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches){fn(1);done();return}let t0=null;const step=ts=>{t0??=ts;const t=Math.min(1,(ts-t0)/1800);fn(t);t<1?requestAnimationFrame(step):done()};requestAnimationFrame(step)};
+
+/* step 2 */
+const s2=document.getElementById('s2'),obs2=document.getElementById('obs2'),cap2=document.getElementById('cap2');
+const names={div:'Pull apart',con:'Push together',tra:'Slide past'};
+const ans2={div:'A gap opened and frosting rose up',con:'The edges crumpled and piled up',tra:'The edges stuck, then jerked past'};
+const opts2=Object.values(ans2);
+function idle2(){cap2.textContent=st.m2=='tra'?'Top view (looking down)':'Side view';st.m2=='tra'?topView(s2,0):side(s2,'c','c',st.m2,0)}
+const crust2={div:'Created',con:'Neither',tra:'Neither'},copt=['Created','Destroyed','Neither'];
+const mark=(v,a)=>v?(v==a?' <span class="ok">✓</span>':' <span class="no">Look again</span>'):'';
+const pick=(key,list,v,on,lab)=>`<select data-k="${key}" ${on?'':'disabled'} aria-label="${lab}"><option value="">${on?'Choose':'Run it first'}</option>${list.map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('')}</select>`;
+function table2(){document.getElementById('t2').innerHTML=Object.keys(names).map(k=>{const v=st.sel2[k]||'',c=st.sel2[k+'c']||'',ran=st.done2[k];
+  return `<tr><td>${names[k]}</td><td>${pick(k,opts2,v,ran,'What I saw for '+names[k])}${mark(v,ans2[k])}</td><td>${pick(k+'c',copt,c,ran,'Crust for '+names[k])}${mark(c,crust2[k])}</td></tr>`}).join('')}
+document.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{st.m2=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x==b));obs2.innerHTML='Press <b>Run</b> to see it.';idle2();save()}));
+document.getElementById('run2').addEventListener('click',()=>{const m=st.m2;let msg='';anim(t=>{msg=m=='tra'?topView(s2,t):side(s2,'c','c',m,t)},()=>{obs2.innerHTML=msg;st.done2[m]=1;table2();save()})});
+document.getElementById('t2').addEventListener('change',e=>{if(e.target.dataset.k){st.sel2[e.target.dataset.k]=e.target.value;table2();save()}});
+
+/* step 3 */
+const s3=document.getElementById('s3'),obs3=document.getElementById('obs3');
+const kn={c:'Continental',o:'Oceanic'};
+function result3(L,R,m){if(m=='div')return L=='c'&&R=='c'?'Rift valley':(L=='o'&&R=='o'?'Mid-ocean ridge, new crust':'New crust');
+  if(L=='c'&&R=='c')return'Mountains';if(L!=R)return'Trench + volcanoes (oceanic plate sinks)';return'Trench + volcanic islands'}
+function idle3(){side(s3,st.L,st.R,st.m3,0)}
+function crust3(L,R,m){return m=='div'?'Created':(L=='c'&&R=='c'?'Neither (it piles up)':'Destroyed (it sinks)')}
+function table3(){const tb=document.getElementById('t3');if(!st.runs3.length)return;
+  tb.innerHTML=st.runs3.map(r=>`<tr><td>${kn[r.L]} + ${kn[r.R]}</td><td>${names[r.m]}</td><td>${result3(r.L,r.R,r.m)}</td><td>${crust3(r.L,r.R,r.m)}</td></tr>`).join('')}
+const press=(sel,attr,val)=>document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x.dataset[attr]==val));
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{st.L=b.dataset.l;press('[data-l]','l',st.L);idle3();save()}));
+document.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{st.R=b.dataset.r;press('[data-r]','r',st.R);idle3();save()}));
+document.querySelectorAll('[data-m3]').forEach(b=>b.addEventListener('click',()=>{st.m3=b.dataset.m3;press('[data-m3]','m3',st.m3);idle3();save()}));
+document.getElementById('run3').addEventListener('click',()=>{const {L,R,m3}=st;let msg='';anim(t=>{msg=side(s3,L,R,m3,t)},()=>{obs3.innerHTML=msg;mission(L,R,m3);
+  if(!st.runs3.some(r=>r.L==L&&r.R==R&&r.m==m3))st.runs3.push({L,R,m:m3});table3();save()})});
+
+/* step 4 */
+const P4=[{n:'Mid-Atlantic Ridge (pulling apart)',s:2.5,c:'#0d5c8a'},{n:'San Andreas Fault (sliding past)',s:3,c:'#7a4fc9'},{n:'Cascadia (one plate sinks)',s:4,c:'#e4572e'},{n:'Himalayas (crashing together)',s:5,c:'#14895a'}];
+st.t4=st.t4||[];
+const place=document.getElementById('place'),yrs=document.getElementById('yrs');
+place.innerHTML=P4.map((p,i)=>`<option value="${i}">${p.n}, about ${p.s} cm/yr</option>`).join('');
+const fmt=n=>n.toLocaleString('en-US');
+function calc(){const p=P4[+place.value],y=+yrs.value;return{p,y,km:Math.round(p.s*y*10)}}
+function show4(){const {p,y,km}=calc();document.getElementById('yrsv').textContent=y;
+  const pct=Math.min(100,km/2500*100),g=document.getElementById('gap4');
+  document.getElementById('pl4a').style.cssText=`left:0;width:${(100-pct)/2}%`;g.style.cssText=`left:${(100-pct)/2}%;width:${pct}%`;
+  document.getElementById('pl4b').style.cssText=`right:0;width:${(100-pct)/2}%`;
+  document.getElementById('math4').innerHTML=`${p.s} cm/yr × ${fmt(y*1e6)} years = ${fmt(Math.round(p.s*y*1e6))} cm = <b>${fmt(km)} km</b>`;
+  st.p4=place.value;st.y4=yrs.value;save()}
+function table4(){const tb=document.getElementById('t4');
+  tb.innerHTML=st.t4.length?st.t4.map(r=>`<tr><td>${P4[r.i].n.split(' (')[0]}</td><td>${P4[r.i].s}</td><td>${r.y}</td><td>${fmt(r.km)}</td></tr>`).join(''):'<tr><td colspan="4" style="color:var(--soft)">No trials yet. Record at least 3 times for 2 different boundaries.</td></tr>';graph4()}
+function graph4(){const svg=document.getElementById('g4'),W=svg.clientWidth||600,H=280,l=58,b=40,t=16,r=14;
+  const X=v=>l+v/50*(W-l-r),Y=v=>H-b-v/2500*(H-b-t);let o='';
+  for(let v=0;v<=2500;v+=500)o+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".15"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="currentColor">${fmt(v)}</text>`;
+  for(let v=0;v<=50;v+=10)o+=`<text x="${X(v)}" y="${H-b+16}" text-anchor="middle" font-size="12" fill="currentColor">${v}</text>`;
+  o+=`<text x="${(l+W-r)/2}" y="${H-6}" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Time (millions of years)</text><text transform="translate(14 ${(H-b+t)/2}) rotate(-90)" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">Distance (km)</text>`;
+  P4.forEach((p,i)=>{const pts=st.t4.filter(r=>r.i==i).sort((a,b)=>a.y-b.y);if(!pts.length)return;
+    o+=`<polyline fill="none" stroke="${p.c}" stroke-width="3" points="${X(0)},${Y(0)} ${pts.map(r=>X(r.y)+','+Y(Math.min(r.km,2500))).join(' ')}"/>`;
+    o+=pts.map(r=>`<circle cx="${X(r.y)}" cy="${Y(Math.min(r.km,2500))}" r="6" fill="${p.c}" stroke="#fff" stroke-width="2"/>`).join('');
+    const last=pts[pts.length-1];o+=`<text x="${Math.min(X(last.y)+8,W-r-4)}" y="${Y(Math.min(last.km,2500))-9}" font-size="12" font-weight="800" fill="${p.c}" text-anchor="${X(last.y)>W-140?'end':'start'}">${p.n.split(' (')[0]}</text>`});
+  if(!st.t4.length)o+=`<text x="${(l+W-r)/2}" y="${H/2}" text-anchor="middle" font-size="14" fill="currentColor" opacity=".6">Your trials will show up here</text>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o}
+const ro4=new ResizeObserver(graph4);ro4.observe(document.getElementById('g4'));
+place.addEventListener('change',show4);yrs.addEventListener('input',show4);
+document.getElementById('rec4').addEventListener('click',()=>{const {y,km}=calc(),i=+place.value;if(!st.t4.some(r=>r.i==i&&r.y==y))st.t4.push({i,y,km});table4();save()});
+document.getElementById('clr4').addEventListener('click',()=>{st.t4=[];table4();save()});
+function init4(){if(st.p4!=null)place.value=st.p4;if(st.y4!=null)yrs.value=st.y4;show4();table4()}
+
+/* step 5 */
+const M5=['Pull apart','Push together: edges pile up','Push together: one plate sinks','Slide past'];
+const P5=[{n:'Mid-Atlantic Ridge and Iceland',f:'An underwater mountain range runs down the middle of the Atlantic Ocean. Iceland sits right on top of it, and new sea floor forms there.',a:0},
+ {n:'The Himalayas',f:'The plate carrying India is crashing into Asia. Mount Everest, the tallest mountain on Earth, is still slowly rising.',a:1},
+ {n:'Cascadia',f:'Off the coast of Washington and Oregon, an ocean plate sinks under North America. Mount St. Helens and Mount Rainier are volcanoes here.',a:2},
+ {n:'San Andreas Fault',f:'In California, the Pacific Plate and the North American Plate grind past each other. Their sudden jerks cause earthquakes.',a:3}];
+st.sel5=st.sel5||{};
+function table5(){document.getElementById('t5').innerHTML=P5.map((p,i)=>{const v=st.sel5[i]||'';return `<div class="place"><h3>${p.n}</h3><p>${p.f}</p><select data-p5="${i}" aria-label="Cracker motion for ${p.n}"><option value="">Which cracker motion?</option>${M5.map(o=>`<option ${o==v?'selected':''}>${o}</option>`).join('')}</select>${v?(v==M5[p.a]?'<div class="ok" style="margin-top:6px">✓ That matches</div>':'<div class="no" style="margin-top:6px">Look again</div>'):''}</div>`}).join('')}
+document.getElementById('t5').addEventListener('change',e=>{const i=e.target.dataset.p5;if(i!=null){st.sel5[i]=e.target.value;table5();save()}});
+
+/* step 6 */
+const S6=[{t:'The crackers are stiff and break at the edges.',a:1,w:'Real plates are stiff rock too.'},
+ {t:'The frosting is soft and gooey.',a:0,w:'The mantle is mostly solid rock that flows very slowly.'},
+ {t:'The crackers moved in a few seconds.',a:0,w:'Real plates take millions of years to move this far.'},
+ {t:'Pushing two crackers together made the edges pile up.',a:1,w:'Colliding continents pile up into mountains.'},
+ {t:'Frosting rose up when the crackers pulled apart.',a:1,w:'Magma rises to fill the gap at a spreading ridge.'},
+ {t:'The crackers are flat.',a:0,w:'Real plates curve around a round Earth.'},
+ {t:'My hands pushed the crackers.',a:0,w:'Real plates are moved by forces inside Earth, like heat in the mantle and sinking plates pulling.'}];
+const O6=['Not like Earth','Like Earth'];st.sel6=st.sel6||{};
+function table6(){document.getElementById('t6').innerHTML=S6.map((x,i)=>{const v=st.sel6[i]??'';const ok=v!==''&&+v==x.a;
+  return `<div><span>${x.t}${v!==''?`<small>${ok?'✓ ':'Look again. '}${ok?x.w:''}</small>`:''}</span><select data-s6="${i}" aria-label="${x.t}"><option value="">Choose</option>${O6.map((o,j)=>`<option value="${j}" ${String(j)===String(v)?'selected':''}>${o}</option>`).join('')}</select></div>`}).join('')}
+document.getElementById('t6').addEventListener('change',e=>{const i=e.target.dataset.s6;if(i!=null){st.sel6[i]=e.target.value;table6();save()}});
+
+/* step 7 */
+function setLevel(l){st.lvl=l;['on','sup','adv'].forEach(k=>document.getElementById('lv-'+k).hidden=k!=l);document.querySelectorAll('[data-lv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv==l));save()}
+document.querySelectorAll('[data-lv]').forEach(b=>b.addEventListener('click',()=>setLevel(b.dataset.lv)));
+document.getElementById('copy7').addEventListener('click',async()=>{const k={on:'c',sup:'cs',adv:'ca'}[st.lvl||'on'],g=id=>document.getElementById(k+'-'+id).value;
+  const txt=`Continental Crumble CER\nClaim: ${g('claim')}\nEvidence: ${g('ev')}\nReasoning: ${g('re')}`;const out=document.getElementById('copied');
+  try{await navigator.clipboard.writeText(txt);out.textContent='Copied. Paste it into your assignment.'}catch(e){out.textContent='Copy did not work here. Select your text and copy it.'}});
+
+/* ===== particle zoom ===== */
+function Zoom(cv,scene){
+  const x=cv.getContext('2d'),W=800,H=360,top=230,a=35*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a);
+  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let on=false,raf=0,t0=0,lastJump=-1,flash=0;
+  const mp=Array.from({length:170},(_,i)=>({c:i%2,th:Math.random()*6.283,k:.3+Math.random()*.7}));
+  const dot=(px,py,r,col)=>{x.beginPath();x.arc(px,py,r,0,6.283);x.fillStyle=col;x.fill()};
+  const txt=(s,px,py,al)=>{x.font='800 15px Nunito,sans-serif';x.textAlign=al||'center';x.lineWidth=5;x.lineJoin='round';x.strokeStyle='#fff';x.strokeText(s,px,py);x.fillStyle='#1c2430';x.fillText(s,px,py)};
+  const mix=(c1,c2,f)=>{const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),A=p(c1),B=p(c2);return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*f)).join(',')+')'};
+  const CC='#d9a25f',OC='#6f5643';
+  function grid(x0,x1,k,dx,skip){const rows=k=='c'?4:2,y0=k=='c'?top-40:top-18,col=k=='c'?CC:OC;
+    for(let r=0;r<rows;r++)for(let gx=x0+6;gx<x1;gx+=11){const px=gx+dx;if(skip&&skip(px))continue;if(px<-6||px>W+6)continue;dot(px,y0+r*11+5,4.6,col)}}
+  function mantle(dir,sp){
+    const g=x.createLinearGradient(0,top,0,H);g.addColorStop(0,'#f6cf9c');g.addColorStop(1,'#f39a5d');x.fillStyle=g;x.fillRect(0,top,W,H-top);
+    for(const p of mp){p.th+=sp*(p.c?1:-1)*dir;const cx=p.c?600:200,px=cx+190*p.k*Math.cos(p.th),py=305+46*p.k*Math.sin(p.th);
+      dot(px,py,3.2,py>318?'#e4572e':'#c8763a')}}
+  function frame(ms){
+    const T=rm?3600:ms-t0,tau=Math.min(1,(T%7800)/6000),{L,R,m}=scene();
+    x.clearRect(0,0,W,H);x.fillStyle='#bfe3f5';x.fillRect(0,0,W,H);
+    if(m=='tra')return topv(T);
+    const anyO=L=='o'||R=='o';
+    if(m=='div'){
+      mantle(1,.006);const d=tau*120;
+      if(anyO){x.fillStyle='#2f8fc4';x.fillRect(L=='o'?0:400,150,L=='o'&&R=='o'?800:400,top-18-150)}
+      grid(0,400,L,-d/2);grid(400,800,R,d/2);
+      for(let gx=400-d/2+6;gx<400+d/2;gx+=11){const f=Math.min(1,Math.abs(gx-400)/60);for(let r=0;r<2;r++)dot(gx,top-13+r*11,4.6,mix('#ff5a2a',OC,f))}
+      for(let i=0;i<14;i++){const yy=top+110-((T/18+i*22)%120);dot(400+Math.sin(i*2+T/400)*10,yy,3.6,'#ff5a2a')}
+      txt('Magma rises',400,top+70);if(d>40)txt('New crust cools',400,top-34);txt('Mantle rock flows very slowly',200,H-12);
+    } else if(L=='c'&&R=='c'){
+      mantle(-1,.006);const h=tau*120,bw=60+h*.6;
+      grid(0,400,'c',tau*40,px=>px>400-bw+10);grid(400,800,'c',-tau*40,px=>px<400+bw-10);
+      for(let yy=top-40;yy>top-40-h;yy-=11){const wd=bw*(1-(top-40-yy)/(h+20));for(let gx=400-wd;gx<400+wd;gx+=11)dot(gx+((yy/11)%2)*5,yy,4.6,CC)}
+      for(let r=0;r<4;r++)for(let gx=400-bw;gx<400+bw;gx+=11)dot(gx,top-35+r*11,4.6,CC);
+      if(h>30)txt('Crust piles up into mountains',400,top-55-h);txt('Neither plate sinks',400,H-12);
+    } else {
+      mantle(-1,.005);const sinkR=R=='o'&&(L=='c'||L=='o'),mir=sinkR?1:-1,X=v=>sinkR?v:W-v,over=sinkR?L:R;
+      x.fillStyle='#2f8fc4';x.fillRect(sinkR?400:0,150,400,top-18-150);if(over=='o')x.fillRect(sinkR?0:400,150,400,top-18-150);
+      grid(sinkR?0:400,sinkR?410:800,over,0);
+      const sp=T/40;
+      for(let r=0;r<2;r++)for(let s0=0;s0<760;s0+=11){const s=(s0+sp)%760,off=r*11;let px,py;
+        if(s<400){px=800-s;py=top-13+off}else{const u=s-400;px=400-u*ca+off*sa;py=top-13+off+u*sa}
+        if(py>H+6)continue;dot(X(px),py,4.6,py>300?mix(OC,'#b8341a',Math.min(1,(py-300)/50)):OC)}
+      x.fillStyle='#0b3d5e';x.beginPath();x.moveTo(X(372),top-18);x.lineTo(X(398),top+4);x.lineTo(X(424),top-18);x.fill();
+      const vx=X(over=='c'?210:250),vb=over=='c'?top-40:top-18,vh=over=='c'?62:92;
+      x.fillStyle='#8b5a3c';x.beginPath();x.moveTo(vx-50,vb);x.lineTo(vx-7,vb-vh);x.lineTo(vx+7,vb-vh);x.lineTo(vx+50,vb);x.fill();
+      x.fillStyle='#ff8a3d';x.fillRect(vx-6,vb-vh-6,12,6);
+      for(let i=0;i<9;i++){const f=((T/1600)+i/9)%1,sx=X(290),sy=300;
+        if(f<.5){const g=f/.5;dot(sx+(vx-sx)*g*.6,sy-(sy-(top+20))*g,3.4,'#3a86d8')}
+        else{const g=(f-.5)/.5;dot(sx+(vx-sx)*(.6+.4*g),top+20-(top+20-(vb-vh))*g,3.8,'#ff5a2a')}}
+      txt('Dense plate sinks',X(sinkR?560:560),top+28);txt('Water leaves the plate',X(330),318);txt('Rock melts into magma',vx,vb-vh-16);txt('Trench',X(400),top+30);
+    }
+  }
+  function topv(T){
+    x.fillStyle='#f3c08a';x.fillRect(0,0,W,H);
+    const o=T/50,near=Math.floor(o/32)*32,j=Math.floor(o/32);
+    if(j!==lastJump){if(lastJump>=0){flash=1;cv.parentElement.classList.remove('shake');void cv.offsetWidth;cv.parentElement.classList.add('shake')}lastJump=j}
+    for(let r=0;r<11;r++){const yy=40+r*11,dist=170-yy;for(let gx=-40;gx<W+40;gx+=11){const w=Math.min(1,Math.max(0,(dist-12)/40)),off=near+(o-near)*w;dot(((gx+off)%(W+80)+W+80)%(W+80)-40,yy,4.6,CC)}}
+    for(let r=0;r<11;r++){const yy=196+r*11,dist=yy-186;for(let gx=-40;gx<W+40;gx+=11){const w=Math.min(1,Math.max(0,(dist-12)/40)),off=near+(o-near)*w;dot(((gx-off)%(W+80)+W+80)%(W+80)-40,yy,4.6,'#c9934f')}}
+    x.strokeStyle='#1c2430';x.setLineDash([8,6]);x.lineWidth=2;x.beginPath();x.moveTo(0,182);x.lineTo(W,182);x.stroke();x.setLineDash([]);
+    if(flash>0){x.fillStyle='rgba(255,210,63,'+flash+')';x.beginPath();for(let i=0;i<10;i++){const an=i/10*6.283,d=i%2?16:40;x.lineTo(400+Math.cos(an)*d,182+Math.sin(an)*d)}x.fill();flash-=.04;txt('Slip! Earthquake',400,140)}
+    txt('Top view: edges stick, then jump',400,H-14);
+  }
+  function loop(ms){if(!on)return;frame(ms);raf=requestAnimationFrame(loop)}
+  return{show(v){on=v;cv.hidden=!v;if(v){t0=performance.now();lastJump=-1;rm?frame(0):(cancelAnimationFrame(raf),raf=requestAnimationFrame(loop))}else cancelAnimationFrame(raf)},redraw(){if(on&&rm)frame(0)}};
+}
+const z2=Zoom(document.getElementById('p2'),()=>({L:'c',R:'c',m:st.m2})),z3=Zoom(document.getElementById('p3'),()=>({L:st.L,R:st.R,m:st.m3}));
+function view(n,v){const z=n==2?z2:z3;document.querySelectorAll(`[data-v${n}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset['v'+n]==v));
+  document.getElementById('s'+n).style.display=v=='p'?'none':'';document.getElementById('zl'+n).hidden=v!='p';document.getElementById('cap'+n).hidden=v=='p';z.show(v=='p')}
+document.querySelectorAll('[data-v2]').forEach(b=>b.addEventListener('click',()=>view(2,b.dataset.v2)));
+document.querySelectorAll('[data-v3]').forEach(b=>b.addEventListener('click',()=>view(3,b.dataset.v3)));
+document.querySelectorAll('[data-m],[data-l],[data-r],[data-m3]').forEach(b=>b.addEventListener('click',()=>{z2.redraw();z3.redraw()}));
+
+/* ===== fault challenge ===== */
+function faultInit(){st.quakes=st.quakes||[];let s=0,hold=false,limit=.5+Math.random()*.5,t=0,last=0;
+  const fm=document.getElementById('fm'),msg=document.getElementById('fmsg'),btn=document.getElementById('hold'),log=document.getElementById('qlog');
+  const draw=()=>{fm.style.width=(s*100).toFixed(0)+'%';log.innerHTML=st.quakes.map((q,i)=>`<span>Quake ${i+1}: magnitude ${q}</span>`).join('')};
+  const tick=ms=>{if(!hold)return;const dt=last?(ms-last)/1000:0;last=ms;s=Math.min(1,s+dt*.22);t+=dt;
+    if(s>=limit){const mag=(3.5+s*5.5).toFixed(1);st.quakes.push(mag);if(st.quakes.length>8)st.quakes.shift();
+      msg.textContent=`Slip! A magnitude ${mag} earthquake after ${t.toFixed(1)} seconds of stress.`;const g=document.getElementById('stg2');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake');
+      s=0;t=0;limit=.5+Math.random()*.5;save()}
+    else msg.textContent='Stress is building…';draw();requestAnimationFrame(tick)};
+  const go=e=>{e.preventDefault();if(hold)return;hold=true;last=0;requestAnimationFrame(tick)};
+  const stop=()=>{if(!hold)return;hold=false;if(s>0)msg.textContent='The fault is still stuck. The stress is stored, waiting to slip.';draw()};
+  btn.addEventListener('pointerdown',go);['pointerup','pointerleave','pointercancel'].forEach(ev=>btn.addEventListener(ev,stop));
+  btn.addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter')go(e)});btn.addEventListener('keyup',e=>{if(e.key==' '||e.key=='Enter')stop()});
+  draw()}
+
+/* ===== landform missions ===== */
+const MIS=[{t:'Make tall mountains',ok:(L,R,m)=>m=='con'&&L=='c'&&R=='c'},{t:'Make a trench and volcanoes on land',ok:(L,R,m)=>m=='con'&&L!=R},
+  {t:'Make a line of volcanic islands',ok:(L,R,m)=>m=='con'&&L=='o'&&R=='o'},{t:'Make a mid-ocean ridge',ok:(L,R,m)=>m=='div'&&L=='o'&&R=='o'},{t:'Make a rift valley',ok:(L,R,m)=>m=='div'&&L=='c'&&R=='c'}];
+function missions(){st.won=st.won||[];const cur=MIS.findIndex((_,i)=>!st.won.includes(i));
+  document.getElementById('mis').innerHTML=MIS.map((mm,i)=>`<div class="${st.won.includes(i)?'won':i==cur?'now':''}">${st.won.includes(i)?'⭐ ':''}${mm.t}</div>`).join('');
+  document.getElementById('stars').textContent='⭐'.repeat(st.won.length)+'☆'.repeat(MIS.length-st.won.length);
+  if(cur<0)document.getElementById('mnow').innerHTML='<b>All 5 missions complete!</b> You built every landform plates can make at these boundaries.'}
+function mission(L,R,m){const cur=MIS.findIndex((_,i)=>!st.won.includes(i));if(cur<0)return;const n=document.getElementById('mnow');
+  const hit=MIS.findIndex((mm,i)=>!st.won.includes(i)&&mm.ok(L,R,m));
+  if(hit>=0){st.won.push(hit);n.innerHTML=`<b>Mission complete!</b> ${MIS[hit].t.replace('Make','You made')}.`}
+  else if(MIS.some(mm=>mm.ok(L,R,m)))n.innerHTML=`You already earned that star. That setup made: <b>${result3(L,R,m)}</b>. Try a new setup.`;
+  else n.innerHTML=`That setup made: <b>${result3(L,R,m)}</b>. Try a different setup for a mission card.`;
+  missions();save()}
+
+/* text fields */
+const fields=['p-div','pw-div','p-con','pw-con','p-tra','pw-tra','q3','q3b','q4a','q4b','q6','c-claim','c-ev','c-re','cs-claim','cs-ev','cs-re','ca-claim','ca-ev','ca-re'];
+fields.forEach(id=>document.getElementById(id).addEventListener('input',e=>{st['f_'+id]=e.target.value;save()}));
+
+function save(){try{localStorage.setItem('cc-v1',JSON.stringify(st))}catch(e){}}
+function start(d){Object.assign(st,d||{});
+  fields.forEach(id=>{if(st['f_'+id]!=null)document.getElementById(id).value=st['f_'+id]});
+  press('[data-m]','m',st.m2);press('[data-l]','l',st.L);press('[data-r]','r',st.R);press('[data-m3]','m3',st.m3);
+  idle2();table2();idle3();table3();init4();table5();table6();missions();faultInit();setLevel(st.lvl||'on');
+  }
+let saved={};try{saved=JSON.parse(localStorage.getItem('cc-v1')||'{}')}catch(e){}start(saved);
+}
+</script>
+<script src="../shared/lab-tools.js" defer></script>
+</body>
+</html>
